@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea in Numbers — K-STATS · Korea Statistics Office</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="brand-mark">K-STATS</span>
+      <span class="brand-sub">Korea Statistics Office</span>
+    </div>
+    <div class="head-title">
+      <h1>Korea in Numbers</h1>
+      <p class="headline" id="headline"></p>
+    </div>
+  </div>
+</header>
+
+<nav class="mainnav" aria-label="Sections">
+  <div class="wrap nav-in">
+    <a href="#overview">Overview</a>
+    <a href="#population">Population</a>
+    <a href="#economy">Economy</a>
+    <a href="#prices">Prices &amp; Labour</a>
+    <a href="#regions">Regions</a>
+    <a href="#trade">Trade</a>
+    <a href="#technology">Technology</a>
+    <a href="#life">Life &amp; Learning</a>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="wrap toolbar-in">
+    <label for="yearSelect">Reference year</label>
+    <select id="yearSelect">
+      <option value="2021">2021</option>
+      <option value="2022">2022</option>
+      <option value="2023">2023</option>
+      <option value="2024" selected>2024</option>
+      <option value="2025">2025</option>
+    </select>
+    <span class="toolbar-note" id="yearNote">KPIs, charts and tables follow the year you pick. A series with no figure for the picked year shows its nearest published year, labelled as such.</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ OVERVIEW ============ -->
+  <section id="overview" class="section">
+    <h2>South Korea at a glance</h2>
+    <p class="sec-intro">Eight headline indicators, three stories that explain the country, and the latest releases — every figure stamped with its source and year.</p>
+    <div class="ov-top">
+      <div class="kpi-grid two" id="kpiGrid"></div>
+      <div class="card chart-card">
+        <h3>Fertility rate, children per woman</h3>
+        <p class="card-sub">The rebound after the world&rsquo;s lowest year — <span class="src">Statistics Korea</span></p>
+        <canvas id="ovFertChart" height="340"></canvas>
+        <p class="caption">Fell every year from 1.24 in 2015 to 0.72 in 2023, then rose to 0.75 in 2024 and 0.80 in 2025. <span class="src">Source: Statistics Korea</span></p>
+      </div>
+    </div>
+
+    <div class="banners" id="banners"></div>
+
+    <div class="card chart-card">
+      <h3>Total exports, $bn</h3>
+      <p class="card-sub">Seven years of exports, ending on the record — <span class="src">Ministry of Trade, Industry and Energy</span></p>
+      <canvas id="ovExpChart" height="220"></canvas>
+      <p class="caption">Exports reached $709.7bn in 2025, the all-time record and the first year above $700bn. <span class="src">Source: Ministry of Trade, Industry and Energy</span></p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Latest releases</h3>
+        <ul class="releases" id="releases"></ul>
+      </div>
+      <div class="card">
+        <h3>Inside this site</h3>
+        <ol class="index-list" id="sectionIndex"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POPULATION ============ -->
+  <section id="population" class="section">
+    <h2>Population — The Shrinking Nation</h2>
+    <p class="sec-intro">Fewer babies every year until 2023, then the first rise in years — and a population projected to keep falling for decades.</p>
+
+    <div class="tabs" id="popTabs" role="tablist">
+      <button type="button" class="tab active" data-tab="fertility" role="tab" aria-selected="true">Fertility</button>
+      <button type="button" class="tab" data-tab="ageing" role="tab" aria-selected="false">Ageing</button>
+    </div>
+
+    <div class="tab-panel" id="tab-fertility">
+      <div class="card chart-card">
+        <h3>Total fertility rate, 2013–2025 — children per woman</h3>
+        <div class="repl-note"><span class="repl-dash"></span> Replacement level 2.1 — drawn above the plot, off the chart&rsquo;s scale</div>
+        <canvas id="fertChart" height="300"></canvas>
+        <p class="caption">TFR fell every year from 1.24 in 2015 to 0.72 in 2023 — the world&rsquo;s lowest that year — then rose to 0.75 in 2024 and 0.80 in 2025. <span class="src">Source: Statistics Korea</span></p>
+      </div>
+      <div class="card chart-card">
+        <h3>Fertility by region, 2023 — children per woman</h3>
+        <canvas id="regFertChart" height="210"></canvas>
+        <p class="caption">Seoul, at 0.55, is the lowest region; Jeonnam and Sejong, at 0.97, are the highest. <span class="src">Source: Statistics Korea</span></p>
+      </div>
+      <div class="kpi-grid four" id="vitalCards"></div>
+      <div class="card prose" id="popText"></div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-ageing">
+      <div class="kpi-grid four" id="ageingCards"></div>
+      <div class="card prose" id="ageingText"></div>
+    </div>
+  </section>
+
+  <!-- ============ ECONOMY ============ -->
+  <section id="economy" class="section">
+    <h2>Economy — GDP, growth and R&amp;D</h2>
+    <p class="sec-intro">A $1.9 trillion economy that sells chips to the world and spends heavily on research.</p>
+    <div class="kpi-grid four" id="econCards"></div>
+    <div class="card chart-card">
+      <h3>Total exports, 2019–2025 — $bn</h3>
+      <canvas id="econExpChart" height="280"></canvas>
+      <p class="caption">Exports by year. The 2025 figure is the all-time record. <span class="src">Source: Ministry of Trade, Industry and Energy</span></p>
+    </div>
+    <div class="two-col">
+      <div class="card prose" id="econText"></div>
+      <div class="card">
+        <h3>Exports by year</h3>
+        <table class="mini-table" id="expTable"></table>
+        <p class="caption"><span class="src">Source: Ministry of Trade, Industry and Energy</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICES & LABOUR ============ -->
+  <section id="prices" class="section">
+    <h2>Prices &amp; Labour</h2>
+    <p class="sec-intro">Inflation came down from its 2022 peak, and unemployment stays low.</p>
+    <div class="card chart-card">
+      <h3>CPI inflation, 2020–2025 — % per year</h3>
+      <canvas id="cpiChart" height="260"></canvas>
+      <p class="caption">Consumer price inflation peaked at 5.1% in 2022 and eased to 2.1% in 2025. <span class="src">Source: Statistics Korea; World Bank</span></p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Won Rebaser — what was it worth in 2025 won?</h3>
+        <p class="card-sub">Pick an amount and a year; the tool converts it through the CPI index. <span class="src">Index: Statistics Korea, computed from published rates</span></p>
+        <div class="tool-row">
+          <label>Amount (₩) <input type="number" id="rebaseAmount" value="1000000" min="0" step="1000"></label>
+          <label>From year
+            <select id="rebaseYear">
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025" selected>2025</option>
+            </select>
+          </label>
+          <button type="button" id="rebaseBtn" class="btn">Convert to 2025 won</button>
+        </div>
+        <p class="tool-result" id="rebaseResult"></p>
+        <h4 class="subhead">CPI index, 2020 = 100 (computed)</h4>
+        <table class="mini-table" id="cpiTable"></table>
+        <p class="caption">Index computed from the published annual inflation rates above. <span class="src">Source: Statistics Korea</span></p>
+      </div>
+      <div class="card">
+        <h3>Labour market</h3>
+        <div class="big-stat" id="unempCard"></div>
+        <p class="prose-line">Unemployment has stayed low while prices eased — the 2024 rate sits well below the inflation peak year&rsquo;s price pressure, and the labour market stayed tight through the chip boom. <span class="src">Statistics Korea</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REGIONS ============ -->
+  <section id="regions" class="section">
+    <h2>Regions — every division, one census</h2>
+    <p class="sec-intro">Every division from the 2025 census, 1 Nov 2025. Search, sort, reset and download — all of it works. <span class="src">Source: Statistics Korea · 2025 Census, 1 Nov 2025</span></p>
+    <div class="kpi-grid three" id="regionGroups"></div>
+    <div class="card chart-card">
+      <h3>Population by division</h3>
+      <canvas id="regionPopChart" height="500"></canvas>
+      <p class="caption">Gyeonggi alone holds more people than Seoul and Busan combined. <span class="src">Source: Statistics Korea · 2025 Census, 1 Nov 2025</span></p>
+    </div>
+    <div class="card">
+      <div class="table-tools">
+        <label>Search <input type="search" id="regionSearch" placeholder="Division, capital or region…"></label>
+        <button type="button" id="regionReset" class="btn ghost">Reset</button>
+        <button type="button" id="csvBtn" class="btn">Download CSV</button>
+        <span class="row-count" id="rowCount"></span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" id="regionTable">
+          <thead>
+            <tr>
+              <th data-sort="div">Division ↕</th>
+              <th data-sort="cap">Capital ↕</th>
+              <th data-sort="reg">Region ↕</th>
+              <th data-sort="pop" class="num">Population ↕</th>
+              <th data-sort="area" class="num">Area km² ↕</th>
+              <th data-sort="grdp" class="num">GRDP per capita (₩) ↕</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="caption"><span class="src">Source: Statistics Korea · 2025 Census, 1 Nov 2025</span> — click a column heading to sort; click again to reverse.</p>
+    </div>
+    <div class="card">
+      <h3>Division Comparer</h3>
+      <p class="card-sub">Pick any two divisions and compare them side by side. <span class="src">Source: Statistics Korea · 2025 Census, 1 Nov 2025</span></p>
+      <div class="tool-row">
+        <label>First division <select id="cmpA"></select></label>
+        <label>Second division <select id="cmpB"></select></label>
+      </div>
+      <table class="mini-table" id="cmpTable"></table>
+    </div>
+    <div class="card prose" id="regionFootnote"></div>
+  </section>
+
+  <!-- ============ TRADE ============ -->
+  <section id="trade" class="section">
+    <h2>Trade — The chip machine</h2>
+    <p class="sec-intro">Semiconductors are the engine of Korea&rsquo;s export record.</p>
+    <div class="card chart-card">
+      <h3>Exports, 2019–2025 — $bn: semiconductors vs all exports</h3>
+      <canvas id="tradeChart" height="320"></canvas>
+      <p class="caption">Semiconductor exports and total exports side by side, every year. Chips were 20.8% of all exports in 2024 and 24.4% in 2025. <span class="src">Sources: Ministry of Trade, Industry and Energy; Ministry of Science and ICT, ICT export statistics</span></p>
+    </div>
+    <div class="kpi-grid four" id="tradeCards"></div>
+    <div class="card prose" id="whyChips"></div>
+  </section>
+
+  <!-- ============ TECHNOLOGY ============ -->
+  <section id="technology" class="section">
+    <h2>Technology — R&amp;D, chips and research</h2>
+    <p class="sec-intro">Research spending among the world&rsquo;s highest as a share of GDP, and an ICT export base built on chips.</p>
+    <div class="card prose" id="techText"></div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Semiconductor exports by year</h3>
+        <table class="mini-table" id="chipTable"></table>
+        <p class="caption">Chip share of total exports is computed from the two published series. <span class="src">Sources: Ministry of Trade, Industry and Energy; Ministry of Science and ICT</span></p>
+      </div>
+      <div class="card chart-card">
+        <h3>Semiconductor exports, 2019–2025 — $bn</h3>
+        <canvas id="techChipChart" height="260"></canvas>
+        <p class="caption">The 2023 dip, then two record years. <span class="src">Source: Ministry of Trade, Industry and Energy</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIFE & LEARNING ============ -->
+  <section id="life" class="section">
+    <h2>Life &amp; Learning</h2>
+    <p class="sec-intro">Long lives, few babies — the two facts that frame Korea&rsquo;s future.</p>
+    <div class="kpi-grid four" id="lifeCards"></div>
+    <div class="card prose" id="lifeText"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>K-STATS · Korea Statistics Office</strong> — a demonstration statistics explorer. All figures are published figures, each stamped with its source and year.</p>
+    <p id="stampedCount"></p>
+    <p class="src">Sources used on this site: Statistics Korea · Bank of Korea · Ministry of Trade, Industry and Energy · Ministry of Science and ICT · IMF World Economic Outlook (Oct 2026) · OECD · World Bank. Figures are shown exactly as published; the CPI index table is computed from published annual rates and labelled as computed.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
